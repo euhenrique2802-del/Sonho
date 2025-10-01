@@ -1,0 +1,332 @@
+import React, { useState } from 'react';
+
+const SonheiFaleiNewsPortal = () => {
+  const [activeMenu, setActiveMenu] = useState('inicio');
+
+  const menuItems = [
+    { id: 'inicio', label: 'Início' },
+    { id: 'politica', label: 'Política' },
+    { id: 'economia', label: 'Economia' },
+    { id: 'cultura', label: 'Cultura' },
+    { id: 'esportes', label: 'Esportes' },
+    { id: 'entrevistas', label: 'Entrevistas' },
+    { id: 'videos', label: 'Vídeos' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background font-sans">
+      {/* Header */}
+      <header className="bg-primary text-primary-foreground py-4 px-6 shadow-md">
+        <div className="container mx-auto flex flex-col md:flex-row justify-between items-center">
+          <div className="flex items-center mb-4 md:mb-0">
+            <h1 className="text-2xl font-bold">SONHEI FALEI</h1>
+          </div>
+          
+          <nav className="w-full md:w-auto">
+            <ul className="flex flex-wrap justify-center gap-4 md:gap-6">
+              {menuItems.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => setActiveMenu(item.id)}
+                    className={`px-3 py-2 rounded-md transition-colors ${
+                      activeMenu === item.id
+                        ? 'bg-primary-foreground text-primary font-medium'
+                        : 'hover:bg-primary-foreground/20'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <section className="mb-12">
+          <div className="bg-muted rounded-lg overflow-hidden shadow-lg">
+            <div className="relative h-96">
+              <img
+                src="https://placeholder-image-service.onrender.com/image/1200x600?prompt=Dramatic%20news%20headline%20with%20journalist%20reporting%20in%20front%20of%20breaking%20news%20background&id=hero-main-001"
+                alt="Main headline news featuring a journalist reporting with dramatic breaking news backdrop"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                <h2 className="text-3xl font-bold text-white mb-2">
+                  Presidente anuncia novo pacote econômico para impulsionar crescimento
+                </h2>
+                <p className="text-muted-foreground text-lg">
+                  Medidas incluem redução de impostos e incentivos à indústria nacional
+                </p>
+                <button className="mt-4 bg-primary text-primary-foreground px-6 py-2 rounded-md hover:bg-primary/90 transition-colors">
+                  Leia a matéria completa
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Latest News Grid */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-foreground mb-6 border-b-2 border-primary pb-2">
+            Últimas Notícias
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* News Card 1 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://placeholder-image-service.onrender.com/image/400x300?prompt=City%20skyline%20with%20modern%20buildings%20and%20economic%20growth%20charts&id=news-001"
+                  alt="City skyline showing economic growth with modern architecture and financial charts overlay"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-lg text-foreground mb-2">
+                  Mercado financeiro reage positivamente às novas medidas governamentais
+                </h3>
+                <p className="text-muted-foreground mb-4">
+                  Bolsas de valores registram alta histórica após anúncio do pacote econômico
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Há 2 horas</span>
+                  <button className="text-primary hover:text-primary/80 text-sm font-medium">
+                    Ler mais →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* News Card 2 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Cultural%20festival%20with%20colorful%20performances%20and%20large%20crowd&id=news-002"
+                  alt="Vibrant cultural festival with performers in traditional costumes and enthusiastic audience"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-lg text-foreground mb-2">
+                  Festival cultural atrai milhares e celebra diversidade artística
+                </h3>
+                <p className="text-muted-foreground mb-4">
+                  Evento reúne artistas de todas as regiões do país em mostra de talentos
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Há 4 horas</span>
+                  <button className="text-primary hover:text-primary/80 text-sm font-medium">
+                    Ler mais →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* News Card 3 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+              <div className="h-48 overflow-hidden">
+                <img
+                  src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Sports%20stadium%20with%20soccer%20match%20and%20excited%20fans&id=news-003"
+                  alt="Soccer match in packed stadium with players in action and cheering fans in background"
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-lg text-foreground mb-2">
+                  Time local conquista título nacional após emocionante final
+                </h3>
+                <p className="text-muted-foreground mb-4">
+                  Vitória por 3-2 consolida equipe como potência do futebol brasileiro
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm text-muted-foreground">Há 6 horas</span>
+                  <button className="text-primary hover:text-primary/80 text-sm font-medium">
+                    Ler mais →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Video Interviews Section */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-foreground mb-6 border-b-2 border-primary pb-2">
+            Entrevistas em Destaque
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Video Interview 1 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-md">
+              <div className="relative h-64">
+                <img
+                  src="https://placeholder-image-service.onrender.com/image/600x400?prompt=CEO%20being%20interviewed%20in%20modern%20studio%20setting&id=interview-001"
+                  alt="CEO being interviewed in professional studio setting with microphones and cameras"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <button className="bg-primary/80 hover:bg-primary text-primary-foreground rounded-full p-4 transition-colors">
+                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-lg text-foreground mb-2">
+                  Entrevista exclusiva com CEO da maior empresa de tecnologia do país
+                </h3>
+                <p className="text-muted-foreground">
+                  Líder empresarial revela planos de expansão internacional e novos investimentos
+                </p>
+              </div>
+            </div>
+
+            {/* Video Interview 2 */}
+            <div className="bg-card rounded-lg overflow-hidden shadow-md">
+              <div className="relative h-64">
+                <img
+                  src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Artist%20interview%20in%20recording%20studio%20with%20musical%20instruments&id=interview-002"
+                  alt="Famous musician being interviewed in recording studio surrounded by instruments and equipment"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                  <button className="bg-primary/80 hover:bg-primary text-primary-foreground rounded-full p-4 transition-colors">
+                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold text-lg text-foreground mb-2">
+                  Artista renomado fala sobre novo álbum e turnê mundial
+                </h3>
+                <p className="text-muted-foreground">
+                  Músico compartilha detalhes do processo criativo e expectativas para os fãs
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Articles with Photos */}
+        <section className="mb-12">
+          <h2 className="text-2xl font-bold text-foreground mb-6 border-b-2 border-primary pb-2">
+            Matérias em Foco
+          </h2>
+          <div className="grid grid-cols-1 gap-8">
+            {/* Featured Article 1 */}
+            <article className="bg-card rounded-lg overflow-hidden shadow-md">
+              <div className="md:flex">
+                <div className="md:w-1/2">
+                  <img
+                    src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Environmental%20conservation%20project%20with%20scientists%20in%20rainforest&id=feature-001"
+                    alt="Environmental scientists conducting research in lush rainforest with conservation equipment"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="md:w-1/2 p-6">
+                  <h3 className="font-bold text-xl text-foreground mb-3">
+                    Projeto de conservação ambiental mostra resultados promissores
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    Iniciativa pioneira já recuperou mais de 1000 hectares de mata nativa e 
+                    trouxe de volta espécies ameaçadas de extinção. O trabalho conjunto entre 
+                    comunidade local e pesquisadores está transformando a região.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Por Maria Silva • Há 1 dia</span>
+                    <button className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors">
+                      Continuar lendo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* Featured Article 2 */}
+            <article className="bg-card rounded-lg overflow-hidden shadow-md">
+              <div className="md:flex md:flex-row-reverse">
+                <div className="md:w-1/2">
+                  <img
+                    src="https://placeholder-image-service.onrender.com/image/600x400?prompt=Technology%20innovation%20lab%20with%20developers%20working%20on%20AI%20projects&id=feature-002"
+                    alt="High-tech innovation lab with developers collaborating on artificial intelligence projects"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="md:w-1/2 p-6">
+                  <h3 className="font-bold text-xl text-foreground mb-3">
+                    Revolução da inteligência artificial chega às empresas brasileiras
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    Startups nacionais desenvolvem soluções inovadoras que estão conquistando 
+                    o mercado global. Conheça as histórias por trás dessas empresas que estão 
+                    na vanguarda da tecnologia mundial.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground">Por João Santos • Há 2 dias</span>
+                    <button className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 transition-colors">
+                      Continuar lendo
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-muted text-muted-foreground py-8 px-4">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="font-bold text-lg text-foreground mb-4">SONHEI FALEI</h3>
+              <p className="text-sm">
+                Seu portal de notícias confiável, trazendo as últimas informações sobre política, economia, cultura e muito mais.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-foreground mb-4">Seções</h4>
+              <ul className="space-y-2 text-sm">
+                <li><button className="hover:text-foreground transition-colors">Política</button></li>
+                <li><button className="hover:text-foreground transition-colors">Economia</button></li>
+                <li><button className="hover:text-foreground transition-colors">Cultura</button></li>
+                <li><button className="hover:text-foreground transition-colors">Esportes</button></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-foreground mb-4">Redes Sociais</h4>
+              <ul className="space-y-2 text-sm">
+                <li><button className="hover:text-foreground transition-colors">Facebook</button></li>
+                <li><button className="hover:text-foreground transition-colors">Twitter</button></li>
+                <li><button className="hover:text-foreground transition-colors">Instagram</button></li>
+                <li><button className="hover:text-foreground transition-colors">YouTube</button></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold text-foreground mb-4">Contato</h4>
+              <address className="not-italic text-sm">
+                <p>Email: contato@sonheifalei.com.br</p>
+                <p>Telefone: (11) 3456-7890</p>
+                <p>Endereço: Av. Paulista, 1000 - São Paulo/SP</p>
+              </address>
+            </div>
+          </div>
+          
+          <div className="border-t border-border mt-8 pt-6 text-center text-sm">
+            <p>© 2024 SONHEI FALEI. Todos os direitos reservados.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default SonheiFaleiNewsPortal;
